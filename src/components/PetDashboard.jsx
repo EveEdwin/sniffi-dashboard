@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, Clock, Dog, Phone, User, FileText, Edit3, Trash2, Plus } from 'lucide-react';
+import { Calendar, Clock, Dog, Phone, User, FileText, Edit3, Trash2, Plus, Cat, Heart } from 'lucide-react';
 
 const PetDashboard = () => {
   // Mock data based on the form structure
@@ -72,7 +72,16 @@ const PetDashboard = () => {
   };
 
   const getPetIcon = (petType) => {
-    return <Dog className="w-5 h-5 text-red-500" />;
+    switch (petType.toLowerCase()) {
+      case 'dog':
+        return <Dog className="w-5 h-5 text-red-500" />;
+      case 'cat':
+        return <Cat className="w-5 h-5 text-purple-500" />;
+      case 'rabbit':
+        return <Heart className="w-5 h-5 text-pink-500" />;
+      default:
+        return <Dog className="w-5 h-5 text-red-500" />;
+    }
   };
 
   const filteredAppointments = appointments.filter(appointment => {
